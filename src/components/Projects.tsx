@@ -13,7 +13,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects }) => {
     label: { en: "02 / Selected projects", fi: "02 / Valitut projektit" },
     title: {
       en: "Work that solves real problems.",
-      fi: "Työtä, joka ratkaisee oikeita ongelmia.",
+      fi: "Töitä jotka ratkaisevat oikeita ongelmia.",
     },
   };
 

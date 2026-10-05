@@ -7,20 +7,20 @@
     },
     "solo": false,
     "description": {
-      "en": "A full-stack AI assistant platform built with a team, utilizing Retrieval-Augmented Generation (RAG) to deliver accurate, context-aware answers from organization-specific knowledge bases. Designed around a scalable microservice architecture supporting secure multi-tenant deployments, allowing multiple frontends to query a centralized backend while maintaining strict tenant data isolation. My primary responsibilities included designing the service architecture, implementing the end-to-end RAG and embedding pipeline, and managing containerized Linux server deployments.",
-      "fi": "Tiimiprojektina toteutettu full-stack AI-avustaja-alusta, joka hyödyntää Retrieval-Augmented Generation (RAG) -mallia tarjotakseen tarkkoja ja kontekstuaalisia vastauksia organisaatiokohtaisista tietolähteistä. Mikropalveluarkkitehtuuriin pohjautuva alusta tukee suojattuja moniasiakasympäristöjä (multi-tenancy), jolloin eri frontendit voivat hyödyntää keskitettyä taustajärjestelmää tiukan tietoturvan ja datan eristyksen puitteissa. Päävastuisiini kuuluivat palveluarkkitehtuurin suunnittelu, RAG- ja upotusputken toteutus sekä kontitetun Linux-palvelinympäristön pystytys ja ylläpito."
+      "en": "A RAG-based AI assistant developed with a small team for Metropolia. The project has given me hands-on experience across the system: from React/Next.js and Python microservices to retrieval, authentication, databases, Docker, and Linux deployment. My work has focused especially on the RAG pipeline, backend architecture, integrations, deployment, and security.",
+      "fi": "Pienen tiimin kanssa Metropolialle kehitettävä RAG-pohjainen AI-avustaja. Projektissa olen päässyt työskentelemään järjestelmän eri kerroksissa React/Next.js-käyttöliittymästä Python-mikropalveluihin, tiedonhakuun, autentikointiin, tietokantoihin sekä Docker- ja Linux-ympäristöön. Oma työni on painottunut erityisesti RAG-putkeen, backend-arkkitehtuuriin, integraatioihin, tuotantoonvientiin ja tietoturvaan."
     },
     "features": [
       "Retrieval-Augmented Generation (RAG)",
-      "Document chunking and embedding pipeline",
+      "Document chunking and embeddings",
       "Vector-based semantic search",
       "Multi-tenant architecture",
-      "Tenant-based data isolation",
-      "HMAC-authenticated frontend-to-backend communication",
-      "Session-based authentication",
-      "Source synchronization service",
+      "Tenant data isolation",
+      "HMAC service authentication",
+      "Session authentication",
+      "Source synchronization",
       "REST API microservices",
-      "HTTPS deployment behind reverse proxy"
+      "HTTPS & reverse proxy"
     ],
     "technologies": [
       "Next.js",
@@ -28,17 +28,18 @@
       "TypeScript",
       "Python",
       "PostgreSQL",
-      "Docker",
       "PGVector",
+      "Docker",
       "Docker Compose",
-      "Apache HTTP Server",
+      "Linux",
+      "Apache",
       "REST API"
     ],
     "architecture": {
       "frontend": "Next.js + React + TypeScript",
       "backend": "Python microservices",
-      "database": "PostgreSQL",
-      "deployment": "Dockerized services on Linux VM behind Apache reverse proxy",
+      "database": "PostgreSQL + PGVector",
+      "deployment": "Dockerized services on a Linux VM behind an Apache reverse proxy",
       "security": [
         "Session authentication",
         "HMAC service authentication",
@@ -48,18 +49,18 @@
     },
     "highlights": {
       "en": [
-        "Co-designed the microservice architecture and was responsible for the technical implementation of core functionalities",
-        "Built the end-to-end RAG pipeline, document chunking, and PGVector similarity search",
-        "Implemented robust tenant-based data isolation and HMAC service-to-service authentication",
-        "Engineered server-side API routing and reverse proxy setup for secure communication",
-        "Configured and maintained containerized production deployments on a Linux virtual machine"
+        "Worked across the system from frontend and APIs to retrieval, infrastructure, and deployment",
+        "Built core parts of the RAG pipeline, including document chunking, embeddings, and PGVector similarity search",
+        "Worked on tenant isolation, authentication, and other security considerations as the architecture evolved",
+        "Configured API routing and Apache reverse proxying between containerized services",
+        "Deployed and maintained the application on a Linux virtual machine using Docker"
       ],
       "fi": [
-        "Suunnittelin mikropalveluarkkitehtuurin ja olin vastuussa keskeisten toiminnallisuuksien teknisestä toteutuksesta",
-        "Rakensin kokonaisen RAG-putken, dokumenttien palastelun sekä PGVector-pohjaisen samankaltaisuushaun",
-        "Toteutin luotettavan tenant-pohjaisen tietojen eristyksen ja palveluiden välisen HMAC-autentikoinnin",
-        "Rakensin palvelinpuolen API-reitityksen ja reverse proxy -konfiguraation turvallista tiedonsiirtoa varten",
-        "Pystytin ja ylläpidin kontitettua tuotantoympäristöä Linux-virtuaalikoneella"
+        "Työskennellyt järjestelmän eri kerroksissa käyttöliittymästä ja rajapinnoista tiedonhakuun, infraan ja tuotantoonvientiin",
+        "Rakentanut RAG-putken keskeisiä osia, kuten dokumenttien palastelua, upotuksia ja PGVector-pohjaista samankaltaisuushakua",
+        "Työskennellyt tenant-eristyksen, autentikoinnin ja muiden tietoturvakysymysten parissa arkkitehtuurin kehittyessä",
+        "Konfiguroinut API-reititystä ja Apache reverse proxya kontitettujen palveluiden välillä",
+        "Vienyt järjestelmää tuotantoon ja ylläpitänyt sitä Linux-virtuaalikoneella Dockerin avulla"
       ]
     },
     "url": "",
@@ -73,26 +74,25 @@
     },
     "solo": false,
     "description": {
-      "en": "A full-stack web platform connecting prospective exchange students with alumni and peers to share experiences, discover exchange destinations, and navigate the application process. An OpenAI-powered intelligent assistant provides real-time guidance using exchange documentation. In this team project, I acted as both a developer and part-time project manager, taking end-to-end ownership of delivery, sprint coordination, and the custom Milvus vector database implementation for semantic retrieval instead of off-the-shelf vector stores.",
-      "fi": "Full-stack-verkkopalvelu, joka yhdistää vaihto-opinnoista kiinnostuneet opiskelijat aiemmin vaihdossa olleisiin vertaistuen, kokemusten jakamisen ja hakuprosessin helpottamiseksi. Palveluun integroitu älykäs AI-avustaja opastaa hakijoita hyödyntäen virallisia vaihtodokumentaatioita. Toimin projektissa kehittäjänä sekä osa-aikaisena projektipäällikkönä vastaten työn koordinoinnista, tuotantoon viennistä sekä räätälöidyn Milvus-vektoritietokannan ja semanttisen tiedonhaun toteutuksesta valmiiden pilviratkaisujen sijaan."
+      "en": "A team-built web platform for students planning an exchange abroad. Alongside full-stack development, I worked as a part-time project manager and helped take the project from planning to deployment. I also built the Milvus-based retrieval pipeline used by the application's AI assistant, giving me my first practical experience with vector search and RAG-style systems.",
+      "fi": "Tiimissä rakennettu verkkopalvelu vaihtoon lähteville opiskelijoille. Full-stack-kehityksen lisäksi toimin osa-aikaisena projektimanagerina ja olin mukana viemässä projektia suunnittelusta tuotantoon. Rakensin myös AI-avustajan käyttämän Milvus-pohjaisen tiedonhakuratkaisun, jonka kautta sain ensimmäisen käytännön kokemukseni vektorihausta ja RAG-tyyppisistä järjestelmistä."
     },
     "features": [
-      "Student profile management",
+      "Student profiles",
       "Exchange experience sharing",
-      "Exchange partner discovery",
-      "Exchange application information",
-      "OpenAI-powered AI chat",
-      "Custom vector database",
-      "Document embedding and retrieval",
-      "Semantic search",
+      "Exchange destination discovery",
+      "OpenAI-powered assistant",
+      "Document chunking and embeddings",
+      "Milvus vector search",
+      "Semantic retrieval",
       "Exchange documentation management"
     ],
     "technologies": [
       "React",
       "Next.js",
+      "TypeScript",
       "Tailwind CSS",
       "Node.js",
-      "TypeScript",
       "MongoDB",
       "Milvus",
       "OpenAI API"
@@ -103,22 +103,22 @@
       "database": "MongoDB",
       "vector_database": "Milvus",
       "ai": "OpenAI API",
-      "deployment": "Web application with separate backend and vector database services"
+      "deployment": "Separate frontend, backend, and vector database services"
     },
     "highlights": {
       "en": [
-        "Acted as developer and part-time project manager, coordinating sprint work and guiding the project from concept to launch",
-        "Engineered a dedicated Milvus vector database and retrieval service tailored for custom exchange documentation",
-        "Developed document chunking, embedding generation, and semantic query matching for the OpenAI chat assistant",
-        "Contributed across the full stack including React/Next.js frontend views, Node.js API endpoints, and MongoDB schemas",
-        "Ensured seamless communication between the client, backend, vector store, and external AI models"
+        "Combined full-stack development with part-time project management and sprint coordination",
+        "Built the Milvus-based vector search used by the AI assistant",
+        "Implemented document chunking, embeddings, and semantic retrieval for exchange documentation",
+        "Worked across React/Next.js, Node.js APIs, and MongoDB",
+        "Helped take the project from initial planning to deployment"
       ],
       "fi": [
-        "Toimin kehittäjänä ja osa-aikaisena projektimanagerina koordinoiden tiimin työtä konseptista julkaisuun",
-        "Toteutin räätälöidyn Milvus-vektorikannan ja hakupalvelun vaihtodokumentaation hallintaan",
-        "Kehitin dokumenttien palastelun, upotusten luonnin ja semanttisen haun OpenAI-keskusteluavustajalle",
-        "Kehitin ratkaisua läpi koko stackin: React/Next.js-käyttöliittymät, Node.js-rajapinnat ja MongoDB-tietomallit",
-        "Vastasin sujuvasta ja luotettavasta integraatiosta käyttöliittymän, taustajärjestelmän, vektorikannan ja tekoälymallien välillä"
+        "Yhdistin full-stack-kehityksen osa-aikaiseen projektinhallintaan ja sprinttien koordinointiin",
+        "Rakensin AI-avustajan käyttämän Milvus-pohjaisen vektorihaun",
+        "Toteutin dokumenttien palastelua, upotuksia ja semanttista hakua vaihtodokumentaatiolle",
+        "Työskentelin React/Next.js-käyttöliittymän, Node.js-rajapintojen ja MongoDB:n parissa",
+        "Olin mukana viemässä projektia alkuvaiheen suunnittelusta tuotantoon"
       ]
     },
     "url": "https://github.com/karripar/go-exchange-server",

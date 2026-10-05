@@ -6,26 +6,32 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const textContent = {
   hello: { en: "Karri Partanen", fi: "Karri Partanen" },
+
   eyebrow: {
     en: "Software Developer & ICT Student",
     fi: "Ohjelmistokehittäjä & ICT-opiskelija",
   },
+
   available: {
-    en: "Available for new roles",
+    en: "Open to new opportunities",
     fi: "Avoin uusille mahdollisuuksille",
   },
+
   location: {
     en: "Espoo / Helsinki",
     fi: "Espoo / Helsinki",
   },
+
   intro: {
-    en: "Software developer studying ICT at Metropolia with a focus on web development. I build reliable full-stack applications, scalable backend APIs, and modern user interfaces.",
-    fi: "Tieto- ja viestintätekniikkaa Metropoliassa opiskeleva ohjelmistokehittäjä (web-kehityksen linja). Kehitän kestäviä full-stack-sovelluksia, taustajärjestelmien rajapintoja ja moderneja käyttöliittymiä.",
+    en: "I build software across the stack, from user interfaces to backend systems, AI applications, and the infrastructure behind them.",
+    fi: "Rakennan ohjelmistoja käyttöliittymistä backend-järjestelmiin, tekoälysovelluksiin ja niiden taustalla toimivaan infraan.",
   },
+
   detail: {
-    en: "Experience working across TypeScript, React, Next.js, Node.js, and Python, with a strong interest in distributed systems, modern database architectures, and practical application engineering.",
-    fi: "Kokemusta mm. TypeScript-, React-, Next.js-, Node.js- ja Python-teknologioista. Erityisenä kiinnostuksena hajautetut järjestelmät, modernit tietokannat ja käytännön ohjelmistotuotanto.",
+    en: "Currently working on a production-oriented RAG system while finishing my ICT degree at Metropolia. I'm especially interested in backend development, software architecture, AI systems, and cybersecurity.",
+    fi: "Työskentelen tällä hetkellä tuotantoon vietävän RAG-järjestelmän parissa ja viimeistelen ICT-insinööriopintojani Metropoliassa. Minua kiinnostavat erityisesti backend-kehitys, ohjelmistoarkkitehtuuri, AI-järjestelmät ja tietoturva.",
   },
+
   viewWork: { en: "Selected projects", fi: "Projektit" },
   contact: { en: "Get in touch", fi: "Ota yhteyttä" },
   follow: { en: "Connect", fi: "Linkit" },
