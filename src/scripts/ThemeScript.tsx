@@ -1,20 +1,13 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
+﻿// Resolve the saved theme before the page paints, including static exports.
 export function ThemeScript() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    const resolvedTheme = storedTheme === "light" ? "light" : "dark";
-
-    document.documentElement.dataset.theme = resolvedTheme;
-    document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
-  return null;
+  return (
+    <script dangerouslySetInnerHTML={{ __html: `
+      (function () {
+        var theme = 'dark';
+        try { if (localStorage.getItem('theme') === 'light') theme = 'light'; } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      })();
+    ` }} />
+  );
 }

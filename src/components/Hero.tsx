@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const textContent = {
@@ -42,16 +40,17 @@ export default function Hero() {
   const { language } = useLanguage();
 
   return (
-    <section className="hero section-pad" id="top">
+    <section className="hero container" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <div className="availability">
-          <span />
-          {textContent.available[language]} &bull; {textContent.location[language]}
+        <div className="hero-topline">
+          <p className="eyebrow">{textContent.eyebrow[language]}</p>
+          <div className="availability">
+            <span>{textContent.available[language]}</span>
+            <span>{textContent.location[language]}</span>
+          </div>
         </div>
 
-        <p className="eyebrow">{textContent.eyebrow[language]}</p>
-
-        <h1 className="display-title">
+        <h1 className="display-title" id="hero-title">
           {textContent.hello[language]}
         </h1>
 
@@ -61,11 +60,9 @@ export default function Hero() {
         <div className="hero-actions">
           <a className="primary-link" href="#projects">
             {textContent.viewWork[language]}
-            <ArrowUpRight size={18} />
           </a>
           <a className="text-link" href="#contact">
             {textContent.contact[language]}
-            <ArrowUpRight size={18} />
           </a>
         </div>
       </div>
@@ -77,25 +74,22 @@ export default function Hero() {
             href="https://github.com/karripar"
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
+            className="text-link"
           >
-            <FaGithub size={18} />
             GitHub
           </a>
           <a
             href="https://www.linkedin.com/in/karri-partanen-39768b165/"
             target="_blank"
             rel="noreferrer"
-            aria-label="LinkedIn"
+            className="text-link"
           >
-            <FaLinkedin size={18} />
             LinkedIn
           </a>
         </div>
 
-        <a className="scroll-cue" href="#about">
+        <a className="scroll-cue text-link" href="#about">
           {textContent.scroll[language]}
-          <span>↓</span>
         </a>
       </div>
     </section>

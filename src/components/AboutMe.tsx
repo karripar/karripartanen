@@ -1,10 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const textContent = {
-  label: { en: "01 / About", fi: "01 / Minusta" },
+  label: { en: "About", fi: "Minusta" },
 
   title: {
     en: "Software developer who likes to understand the whole system.",
@@ -26,34 +25,19 @@ export default function AboutMe() {
   const { language } = useLanguage();
 
   return (
-    <section className="about section-pad" id="about">
+    <section className="content-section container" id="about" aria-labelledby="about-title" tabIndex={-1}>
       <div className="section-label">{textContent.label[language]}</div>
-      <div className="about-grid">
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.24, ease: "easeOut" }}
-        >
+      <div className="section-content">
+        <h2 className="section-title" id="about-title">
           {textContent.title[language]}
-        </motion.h2>
+        </h2>
         <div className="about-copy">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.24, ease: "easeOut", delay: 0.05 }}
-          >
+          <p>
             {textContent.body[language]}
-          </motion.p>
-          <motion.blockquote
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.24, ease: "easeOut", delay: 0.1 }}
-          >
+          </p>
+          <blockquote>
             {textContent.aside[language]}
-          </motion.blockquote>
+          </blockquote>
         </div>
       </div>
     </section>

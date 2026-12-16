@@ -3,8 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeScript } from "@/scripts/ThemeScript";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,10 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head><ThemeScript /></head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeScript/>
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>

@@ -1,203 +1,141 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
+﻿"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const Navigation = () => {
+export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [activeSection, setActiveSection] = useState("");
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
   const { language, toggleLanguage } = useLanguage();
-
-  const labels = {
-    about: language === "en" ? "About" : "Minusta",
-    stack: language === "en" ? "Stack" : "Teknologiat",
-    projects: language === "en" ? "Projects" : "Projektit",
-    contact: language === "en" ? "Contact" : "Yhteystiedot",
-    github: "GitHub",
-    linkedin: "LinkedIn",
-    email: language === "en" ? "Email" : "Sähköposti",
-  };
+  const isEnglish = language === "en";
+  const navItems = [
+    { label: isEnglish ? "About" : "Minusta", href: "#about" },
+    { label: isEnglish ? "Stack" : "Teknologiat", href: "#stack" },
+    { label: isEnglish ? "Projects" : "Projektit", href: "#projects" },
+    { label: isEnglish ? "Contact" : "Yhteystiedot", href: "#contact" },
+  ];
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    const resolvedTheme = storedTheme === "light" ? "light" : "dark";
-    setTheme(resolvedTheme);
-    document.documentElement.dataset.theme = resolvedTheme;
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.35;
+      const active = sections.filter((section) => section.getBoundingClientRect().top <= marker).at(-1);
+      setActiveSection(active ? `#${active.id}` : "");
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.classList.toggle("menu-open", isOpen);
-    document.body.style.overflow = isOpen ? "hidden" : "";
-
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 760) setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
     return () => {
-      document.body.classList.remove("menu-open");
-      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
-
-  const navItems = [
-    { label: labels.about, href: "#about" },
-    { label: labels.stack, href: "#stack" },
-    { label: labels.projects, href: "#projects" },
-    { label: labels.contact, href: "#contact" },
-  ];
-
-  const navigateTo = (href: string) => {
-    const id = href.replace("#", "");
-    const section = document.getElementById(id);
-    if (!section) {
-      return;
-    }
-
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", href);
-    setIsOpen(false);
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    setTheme(nextTheme);
+    try { localStorage.setItem("theme", nextTheme); } catch { /* The theme still works without storage. */ }
   };
 
   return (
-    <>
-      <motion.header
-        className="site-header"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22, ease: "easeOut" }}
-      >
-        <a href="#top" className="wordmark" aria-label="Homepage">
-          <span className="mark-bracket">[</span>KP
-          <span className="mark-bracket">]</span>
+    <header
+      className="site-header"
+      ref={headerRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false);
+      }}
+    >
+      <div className="header-inner container">
+        <a href="#top" className="wordmark" onClick={() => setIsOpen(false)}>
+          Karri Partanen
         </a>
-
-        <nav className="main-nav desktop-nav" aria-label="Main navigation">
-          {navItems.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(event) => {
-                event.preventDefault();
-                navigateTo(item.href);
-              }}
-            >
-              <span>0{index + 1}</span>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
         <div className="header-actions">
           <button
             type="button"
             onClick={toggleLanguage}
             className="language-toggle"
-            aria-label={
-              language === "en"
-                ? "Switch language to Finnish"
-                : "Switch language to English"
-            }
+            aria-label={isEnglish ? "EN / FI: Switch language to Finnish" : "EN / FI: Vaihda kieleksi englanti"}
           >
-            <span className={language === "en" ? "active" : ""}>EN</span>
-            <i />
-            <span className={language === "fi" ? "active" : ""}>FI</span>
+            <span className={isEnglish ? "active" : ""} lang="en">EN</span>
+            <span className="language-divider" aria-hidden="true">/</span>
+            <span className={!isEnglish ? "active" : ""} lang="fi">FI</span>
           </button>
-
-          <a
-            href="https://github.com/karripar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="icon-button"
-            aria-label="GitHub"
-          >
-            <FaGithub />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/karri-partanen-39768b165/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="icon-button"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin />
-          </a>
-
-          <a
-            href="mailto:karri.t.partanen@gmail.com"
-            className="icon-button"
-            aria-label="Email"
-          >
-            <FaEnvelope />
-          </a>
-
           <button
             type="button"
-            className="icon-button menu-button"
+            onClick={toggleTheme}
+            className="theme-toggle"
+            aria-label={theme === "dark"
+              ? (isEnglish ? "Switch to light mode" : "Vaihda vaaleaan teemaan")
+              : (isEnglish ? "Switch to dark mode" : "Vaihda tummaan teemaan")}
+          >
+            {theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          </button>
+          <button
+            ref={menuRef}
+            type="button"
+            className="menu-toggle"
             onClick={() => setIsOpen((open) => !open)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
+            aria-controls="main-navigation"
           >
-            {isOpen ? <X /> : <Menu />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setTheme((currentTheme) =>
-                currentTheme === "dark" ? "light" : "dark",
-              )
-            }
-            className="icon-button"
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-          >
-            {theme === "dark" ? <Sun /> : <Moon />}
+            {isOpen ? (isEnglish ? "Close" : "Sulje") : (isEnglish ? "Menu" : "Valikko")}
           </button>
         </div>
-      </motion.header>
-
-      <div
-        className={`mobile-nav-backdrop ${isOpen ? "is-open" : ""}`}
-        onClick={() => setIsOpen(false)}
-        aria-hidden="true"
-      />
-
-      <nav
-        className={`mobile-nav ${isOpen ? "is-open" : ""}`}
-        aria-label="Mobile navigation"
-      >
-        {navItems.map((item, index) => (
-          <a
-            key={item.href}
-            href={item.href}
-            onClick={(event) => {
-              event.preventDefault();
-              navigateTo(item.href);
-            }}
-          >
-            <span>0{index + 1}</span>
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </>
+        <nav
+          id="main-navigation"
+          className={`main-nav${isOpen ? " is-open" : ""}`}
+          aria-label={isEnglish ? "Main navigation" : "Päänavigaatio"}
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={activeSection === item.href ? "location" : undefined}
+              onClick={() => {
+                setIsOpen(false);
+                // Move focus out of the collapsed disclosure to the destination.
+                document.querySelector<HTMLElement>(item.href)?.focus({ preventScroll: true });
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
-};
-
-export default Navigation;
+}
